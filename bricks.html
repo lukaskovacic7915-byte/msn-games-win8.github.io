@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Brick Buster</title><link rel="shortcut icon" href="bricks.ico">
+<style>body{margin:0;background:#1d2b53;color:#fff;font:16px "Segoe UI",Arial,sans-serif;text-align:center}
+canvas{background:#000;display:block;margin:0 auto;-ms-touch-action:none}a{color:#ffec27}h1{margin:10px}img{vertical-align:middle}</style></head><body>
+<h1><img src="bricks.png" width="40" height="40" alt=""> Brick Buster</h1><p>Move the mouse to steer the paddle. Click to launch or restart.</p>
+<canvas id="c" width="400" height="400"></canvas>
+<script>
+var c=document.getElementById("c"),g=c.getContext("2d"),W=400;
+function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function O(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function T(s,x,y){g.fillStyle="#fff";g.font="20px Arial";g.textAlign="center";g.fillText(s,x,y)}
+function pos(e){var b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*W/b.height}}
+function down(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerDown":"mousedown",function(e){f(pos(e))},false)}
+function move(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerMove":"mousemove",function(e){f(pos(e))},false)}
+
+var p=160,b,bricks,lives,left,live;
+function reset(){bricks=[];for(var i=0;i<40;i++)bricks.push(true);left=40;lives=3;serve()}
+function serve(){live=false;b={x:200,y:370,dx:3,dy:-4}}
+move(function(m){p=Math.max(0,Math.min(320,m.x-40))});
+down(function(){if(!lives||!left)reset();else live=true});
+function loop(){var i,x,y;if(live){b.x+=b.dx;b.y+=b.dy;if(b.x<6){b.dx=Math.abs(b.dx)}if(b.x>394){b.dx=-Math.abs(b.dx)}if(b.y<6)b.dy=Math.abs(b.dy);
+if(b.dy>0&&b.y>374&&b.y<386&&b.x>p-6&&b.x<p+86){b.dy=-4;b.dx=(b.x-p-40)/8}
+if(b.y>410){lives--;serve()}}else b.x=p+40;
+R(0,0,W,W,"#000");for(i=0;i<40;i++)if(bricks[i]){x=i%8*50;y=40+(i/8|0)*20;
+if(live&&b.x>x&&b.x<x+50&&b.y>y&&b.y<y+20){bricks[i]=false;left--;b.dy=-b.dy;if(!left)live=false}
+else R(x+2,y+2,46,16,["#ff004d","#ffa300","#ffec27","#00e436","#29adff"][i/8|0])}
+R(p,380,80,10,"#fff");O(b.x,b.y,6,"#fff");T("Lives "+lives,200,25);if(!lives)T("Game over",200,220);if(!left)T("You win!",200,220);
+requestAnimationFrame(loop)}
+reset();loop();
+</script></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Paddle Duel</title><link rel="shortcut icon" href="pong.ico">
+<style>body{margin:0;background:#1d2b53;color:#fff;font:16px "Segoe UI",Arial,sans-serif;text-align:center}
+canvas{background:#000;display:block;margin:0 auto;-ms-touch-action:none}a{color:#ffec27}h1{margin:10px}img{vertical-align:middle}</style></head><body>
+<h1><img src="pong.png" width="40" height="40" alt=""> Paddle Duel</h1><p>Move the mouse to play the left paddle. First to 7 wins. Click to serve.</p>
+<canvas id="c" width="400" height="400"></canvas>
+<script>
+var c=document.getElementById("c"),g=c.getContext("2d"),W=400;
+function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function O(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function T(s,x,y){g.fillStyle="#fff";g.font="20px Arial";g.textAlign="center";g.fillText(s,x,y)}
+function pos(e){var b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*W/b.height}}
+function down(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerDown":"mousedown",function(e){f(pos(e))},false)}
+function move(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerMove":"mousemove",function(e){f(pos(e))},false)}
+
+var me=170,ai=170,a=0,z=0,b,live=false;
+function serve(){b={x:200,y:200,dx:4,dy:Math.random()*4-2}}
+move(function(m){me=Math.max(0,Math.min(340,m.y-30))});
+down(function(){if(a==7||z==7)a=z=0;live=true});
+function bounce(py){b.dx=-b.dx*1.05;b.dy=(b.y-py-30)/7}
+function loop(){if(live){b.x+=b.dx;b.y+=b.dy;if(b.y<6)b.dy=Math.abs(b.dy);if(b.y>394)b.dy=-Math.abs(b.dy);
+ai=Math.max(0,Math.min(340,ai+Math.max(-3.5,Math.min(3.5,b.y-ai-30))));
+if(b.dx<0&&b.x<26&&b.x>10&&b.y>me-6&&b.y<me+66)bounce(me);
+if(b.dx>0&&b.x>374&&b.x<390&&b.y>ai-6&&b.y<ai+66)bounce(ai);
+if(b.x<0){z++;live=false;serve()}if(b.x>400){a++;live=false;serve()}}
+R(0,0,W,W,"#000");R(10,me,10,60,"#29adff");R(380,ai,10,60,"#ff004d");O(b.x,b.y,6,"#fff");T(a+" : "+z,200,30);
+if(a==7)T("You win!",200,150);if(z==7)T("Computer wins",200,150);requestAnimationFrame(loop)}
+serve();loop();
+</script></body></html>

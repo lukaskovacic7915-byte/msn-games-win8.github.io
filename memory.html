@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Pair Up</title><link rel="shortcut icon" href="memory.ico">
+<style>body{margin:0;background:#1d2b53;color:#fff;font:16px "Segoe UI",Arial,sans-serif;text-align:center}
+canvas{background:#000;display:block;margin:0 auto;-ms-touch-action:none}a{color:#ffec27}h1{margin:10px}img{vertical-align:middle}</style></head><body>
+<h1><img src="memory.png" width="40" height="40" alt=""> Pair Up</h1><p>Find all eight matching pairs. Click to flip.</p>
+<canvas id="c" width="400" height="400"></canvas>
+<script>
+var c=document.getElementById("c"),g=c.getContext("2d"),W=400;
+function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function O(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function T(s,x,y){g.fillStyle="#fff";g.font="20px Arial";g.textAlign="center";g.fillText(s,x,y)}
+function pos(e){var b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*W/b.height}}
+function down(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerDown":"mousedown",function(e){f(pos(e))},false)}
+function move(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerMove":"mousemove",function(e){f(pos(e))},false)}
+
+var cards,open,moves,found;
+function reset(){cards=[];open=[];moves=0;found=0;for(var i=0;i<16;i++)cards.push({v:"ABCDEFGH".charAt(i%8),up:false});cards.sort(function(){return Math.random()-.5});draw()}
+function draw(){R(0,0,W,W,"#000");for(var i=0;i<16;i++){var x=i%4*100,y=(i/4|0)*100;R(x+5,y+5,90,90,cards[i].up?"#7e2553":"#29adff");if(cards[i].up)T(cards[i].v,x+50,y+57)}
+if(found==8)T("Solved in "+moves+" moves. Click to replay.",200,205)}
+down(function(m){if(found==8){reset();return}var k=cards[(m.y/100|0)*4+(m.x/100|0)];if(!k||k.up||open.length>1)return;k.up=true;open.push(k);
+if(open.length==2){moves++;if(open[0].v==open[1].v){found++;open=[]}else setTimeout(function(){open[0].up=open[1].up=false;open=[];draw()},700)}draw()});
+reset();
+</script></body></html>

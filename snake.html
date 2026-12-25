@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Noodle Snake</title><link rel="shortcut icon" href="snake.ico">
+<style>body{margin:0;background:#1d2b53;color:#fff;font:16px "Segoe UI",Arial,sans-serif;text-align:center}
+canvas{background:#000;display:block;margin:0 auto;-ms-touch-action:none}a{color:#ffec27}h1{margin:10px}img{vertical-align:middle}</style></head><body>
+<h1><img src="snake.png" width="40" height="40" alt=""> Noodle Snake</h1><p>Arrow keys steer. Click to restart.</p>
+<canvas id="c" width="400" height="400"></canvas>
+<script>
+var c=document.getElementById("c"),g=c.getContext("2d"),W=400;
+function R(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function O(x,y,r,f){g.fillStyle=f;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function T(s,x,y){g.fillStyle="#fff";g.font="20px Arial";g.textAlign="center";g.fillText(s,x,y)}
+function pos(e){var b=c.getBoundingClientRect();return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*W/b.height}}
+function down(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerDown":"mousedown",function(e){f(pos(e))},false)}
+function move(f){c.addEventListener(window.navigator.msPointerEnabled?"MSPointerMove":"mousemove",function(e){f(pos(e))},false)}
+
+var s,d,n,f,dead,score;
+function reset(){s=[{x:10,y:10}];d=n={x:1,y:0};score=0;dead=false;food()}
+function hit(p){for(var i=0;i<s.length;i++)if(s[i].x==p.x&&s[i].y==p.y)return true;return false}
+function food(){do{f={x:Math.random()*20|0,y:Math.random()*20|0}}while(hit(f))}
+document.addEventListener("keydown",function(e){var m={37:[-1,0],38:[0,-1],39:[1,0],40:[0,1]}[e.keyCode];if(!m)return;e.preventDefault();if(m[0]!=-d.x||m[1]!=-d.y)n={x:m[0],y:m[1]}},false);
+down(function(){if(dead)reset()});
+function step(){if(!dead){d=n;var h={x:s[0].x+d.x,y:s[0].y+d.y};
+if(h.x<0||h.y<0||h.x>19||h.y>19||hit(h))dead=true;else{s.unshift(h);if(h.x==f.x&&h.y==f.y){score++;food()}else s.pop()}}
+R(0,0,W,W,"#000");O(f.x*20+10,f.y*20+10,8,"#ff004d");for(var i=0;i<s.length;i++)R(s[i].x*20+1,s[i].y*20+1,18,18,"#00e436");
+T("Score "+score,200,22);if(dead)T("Game over. Click to restart.",200,200)}
+reset();setInterval(step,130);
+</script></body></html>
