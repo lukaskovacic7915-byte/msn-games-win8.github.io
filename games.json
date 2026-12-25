@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Bricks",
+    "icon": "https://elgoog.im/assets/p/breakout/google-atari-breakout.jpg",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/bricks.html"
+  },
+  {
+    "name": "Memory",
+    "icon": "https://h5p.org/sites/default/files/styles/medium-logo/public/logos/memory-game-icon.png?itok=bIQqHE7Y",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/memory.html"
+  },
+  {
+    "name": "Mole",
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjeYHsvNHIMnQB4pxjS32BNN6lyAOMIszNbePkzkiAKwCbfrz0ciJJ9TQY&s=10",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/mole.html"
+  },
+  {
+    "name": "Pong",
+    "icon": "https://miro.medium.com/0*KegRL_1DNkQmPnrS",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/pong.html"
+  },
+  {
+    "name": "Snake",
+    "featured": true,
+    "icon": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.coolmathgames.com%2F0-snake&ved=0CBcQjRxqFwoTCLjlxfKC75gDFQAAAAAdAAAAABA4&opi=89978449",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/snake.html"
+  }
+]
