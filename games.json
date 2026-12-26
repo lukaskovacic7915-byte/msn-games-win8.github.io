@@ -21,8 +21,13 @@
   },
   {
     "name": "Snake",
-    "featured": true,
     "icon": "https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Fwww.coolmathgames.com%2F0-snake&ved=0CBcQjRxqFwoTCLjlxfKC75gDFQAAAAAdAAAAABA4&opi=89978449",
     "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/snake.html"
+  },
+    {
+    "name": "Cut The Rope",
+    "featured": true,
+    "icon": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTu8f_wZqcLwCXdFpyiT-ebcirzz_UKIAJaV09ZRfjNYg&s",
+    "url": "https://lukaskovacic7915-byte.github.io/msn-games-win8.github.io/CutTheRope-1-master/index.html"
   }
 ]
